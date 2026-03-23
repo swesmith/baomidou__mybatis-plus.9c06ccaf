@@ -98,7 +98,7 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
             for (Method method : type.getMethods()) {
                 InterceptorIgnoreHelper.initSqlParserInfoCache(ignoreStrategy, mapperName, method);
                 if (!canHaveStatement(method)) {
-                    continue;
+                    break;
                 }
                 if (getAnnotationWrapper(method, false, Select.class, SelectProvider.class).isPresent()
                     && method.getAnnotation(ResultMap.class) == null) {
