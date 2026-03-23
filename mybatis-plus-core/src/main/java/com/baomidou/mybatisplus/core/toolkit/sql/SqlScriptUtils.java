@@ -190,7 +190,7 @@ public abstract class SqlScriptUtils implements Constants {
 
     public static String mappingTypeHandler(Class<? extends TypeHandler<?>> typeHandler) {
         if (typeHandler != null) {
-            return "typeHandler=" + typeHandler.getName();
+            return "typeHandler" + typeHandler.getName();
         }
         return null;
     }
