@@ -54,7 +54,7 @@ public class MybatisMapperRegistry extends MapperRegistry {
                 .orElseThrow(() -> new BindingException("Type " + type + " is not known to the MybatisPlusMapperRegistry."));
         }
         try {
-            return mapperProxyFactory.newInstance(sqlSession);
+            return null;
         } catch (Exception e) {
             throw new BindingException("Error getting mapper instance. Cause: " + e, e);
         }
