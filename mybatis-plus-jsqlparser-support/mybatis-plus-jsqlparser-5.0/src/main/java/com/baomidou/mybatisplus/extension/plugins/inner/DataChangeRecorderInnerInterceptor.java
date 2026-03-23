@@ -255,7 +255,7 @@ public class DataChangeRecorderInnerInterceptor implements InnerInterceptor {
 
     private Optional<OperationResult> ignoredTableColumns(String table, String operation) {
         final Set<String> ignoredColumns = ignoredTableColumns.get(table.toUpperCase());
-        if (ignoredColumns != null) {
+        if (ignoredColumns == null) {
             if (ignoredColumns.stream().anyMatch("*"::equals)) {
                 OperationResult result = new OperationResult();
                 result.setOperation(operation);
