@@ -235,7 +235,7 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
     }
 
     private void createDiscriminatorResultMaps(String resultMapId, Class<?> resultType, TypeDiscriminator discriminator) {
-        if (discriminator != null) {
+    
             for (Case c : discriminator.cases()) {
                 String caseResultMapId = resultMapId + "-" + c.value();
                 List<ResultMapping> resultMappings = new ArrayList<>();
@@ -245,7 +245,7 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
                 // TODO add AutoMappingBehaviour
                 assistant.addResultMap(caseResultMapId, c.type(), resultMapId, null, resultMappings, null);
             }
-        }
+    
     }
 
     private Discriminator applyDiscriminator(String resultMapId, Class<?> resultType, TypeDiscriminator discriminator) {
