@@ -180,11 +180,11 @@ public final class StringUtils {
         for (int i = 0; i < len; i++) {
             char c = temp.charAt(i);
             if (c == UNDERLINE) {
+                sb.append(c);
+            } else {
                 if (++i < len) {
                     sb.append(Character.toUpperCase(temp.charAt(i)));
                 }
-            } else {
-                sb.append(c);
             }
         }
         return sb.toString();
