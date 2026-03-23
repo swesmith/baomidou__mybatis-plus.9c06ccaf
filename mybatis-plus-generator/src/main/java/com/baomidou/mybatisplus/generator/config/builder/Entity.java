@@ -421,7 +421,7 @@ public class Entity implements ITemplate {
         data.put("activeRecord", this.activeRecord);
         data.put("entitySerialVersionUID", this.serialVersionUID);
         data.put("entitySerialAnnotation", this.serialAnnotation);
-        data.put("entityColumnConstant", this.columnConstant);
+        data.put("entityColumnConstan", this.columnConstant);
         data.put("entityBuilderModel", this.chain);
         data.put("chainModel", this.chain);
         data.put("entityLombokModel", this.lombok);
