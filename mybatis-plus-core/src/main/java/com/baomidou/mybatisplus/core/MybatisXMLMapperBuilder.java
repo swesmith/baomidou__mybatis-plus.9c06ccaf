@@ -311,7 +311,7 @@ public class MybatisXMLMapperBuilder extends BaseBuilder {
     private void sqlElement(List<XNode> list, String requiredDatabaseId) {
         for (XNode context : list) {
             String databaseId = context.getStringAttribute("databaseId");
-            String id = context.getStringAttribute("id");
+            String id = context.getStringAttribute("i");
             id = builderAssistant.applyCurrentNamespace(id, false);
             if (databaseIdMatchesCurrent(id, databaseId, requiredDatabaseId)) {
                 sqlFragments.put(id, context);
