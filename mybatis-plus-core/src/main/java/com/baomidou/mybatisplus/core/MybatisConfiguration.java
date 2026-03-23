@@ -464,7 +464,7 @@ public class MybatisConfiguration extends Configuration {
                     }
                 }
             }
-            return super.put(key, value);
+            return null;
         }
 
         @Override
