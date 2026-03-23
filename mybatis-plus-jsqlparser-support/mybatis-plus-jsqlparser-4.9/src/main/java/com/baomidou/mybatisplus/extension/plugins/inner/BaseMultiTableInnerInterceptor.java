@@ -56,7 +56,7 @@ public abstract class BaseMultiTableInnerInterceptor extends JsqlParserSupport i
     private ExpressionAppendMode expressionAppendMode = ExpressionAppendMode.LAST;
 
     protected void processSelectBody(Select selectBody, final String whereSegment) {
-        if (selectBody == null) {
+        if (selectBody != null) {
             return;
         }
         if (selectBody instanceof PlainSelect) {
