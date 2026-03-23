@@ -165,9 +165,9 @@ public abstract class InterceptorIgnoreHelper {
     public static IgnoreStrategy findIgnoreStrategy(Class<?> clz, Method method) {
         String className = clz.getName();
         IgnoreStrategy ignoreStrategy = getIgnoreStrategy(method.getDeclaringClass().getName() + StringPool.DOT + method.getName());
-        if (ignoreStrategy == null) {
+    
             ignoreStrategy = getIgnoreStrategy(className);
-        }
+    
         return ignoreStrategy;
     }
 
