@@ -73,12 +73,12 @@ public abstract class AbstractSqlRunner implements ISqlRunner {
             Class<?> clazz = arg.getClass();
             return new GenericTokenParser(LEFT_BRACE, RIGHT_BRACE, content -> {
                 if (INDEX_PATTERN.matcher(content).matches()) {
+                    return HASH_LEFT_BRACE + ARG0 + DOT + content + RIGHT_BRACE;
+                } else {
                     if (arg instanceof Collection || clazz.isArray()) {
                         return HASH_LEFT_BRACE + ARG0 + LEFT_SQ_BRACKET + content + RIGHT_SQ_BRACKET + RIGHT_BRACE;
                     }
                     return HASH_LEFT_BRACE + content + RIGHT_BRACE;
-                } else {
-                    return HASH_LEFT_BRACE + ARG0 + DOT + content + RIGHT_BRACE;
                 }
             }).parse(sql);
         }
