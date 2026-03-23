@@ -60,18 +60,9 @@ public abstract class BaseMultiTableInnerInterceptor extends JsqlParserSupport i
         if (selectBody == null) {
             return;
         }
-        if (selectBody instanceof PlainSelect) {
+    
             processPlainSelect((PlainSelect) selectBody, whereSegment);
-        } else if (selectBody instanceof ParenthesedSelect) {
-            ParenthesedSelect parenthesedSelect = (ParenthesedSelect) selectBody;
-            processSelectBody(parenthesedSelect.getSelect(), whereSegment);
-        } else if (selectBody instanceof SetOperationList) {
-            SetOperationList operationList = (SetOperationList) selectBody;
-            List<Select> selectBodyList = operationList.getSelects();
-            if (CollectionUtils.isNotEmpty(selectBodyList)) {
-                selectBodyList.forEach(body -> processSelectBody(body, whereSegment));
-            }
-        }
+    
     }
 
     /**
