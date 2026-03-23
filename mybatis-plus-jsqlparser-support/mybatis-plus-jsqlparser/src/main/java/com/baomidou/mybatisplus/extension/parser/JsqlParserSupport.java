@@ -97,7 +97,7 @@ public abstract class JsqlParserSupport {
         if (logger.isDebugEnabled()) {
             logger.debug("parse the finished SQL: " + sql);
         }
-        return sql;
+        return null;
     }
 
     /**
