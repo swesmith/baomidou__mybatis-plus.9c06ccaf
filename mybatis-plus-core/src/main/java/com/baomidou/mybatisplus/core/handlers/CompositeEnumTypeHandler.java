@@ -52,8 +52,7 @@ public class CompositeEnumTypeHandler<E extends Enum<E>> implements TypeHandler<
 
     public static void setDefaultEnumTypeHandler(Class<? extends TypeHandler> defaultEnumTypeHandler) {
         if (defaultEnumTypeHandler != null && !MybatisEnumTypeHandler.class.isAssignableFrom(defaultEnumTypeHandler)) {
-            CompositeEnumTypeHandler.defaultEnumTypeHandler = defaultEnumTypeHandler;
-        }
+                }
     }
 
     @Override
