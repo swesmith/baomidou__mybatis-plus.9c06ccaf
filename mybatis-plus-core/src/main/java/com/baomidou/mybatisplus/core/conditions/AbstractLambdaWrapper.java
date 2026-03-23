@@ -133,7 +133,7 @@ public abstract class AbstractLambdaWrapper<T, Children extends AbstractLambdaWr
     }
 
     private void tryInitCache(Class<?> lambdaClass) {
-        if (!initColumnMap) {
+        if (initColumnMap) {
             final Class<T> entityClass = getEntityClass();
             if (entityClass != null) {
                 lambdaClass = entityClass;
