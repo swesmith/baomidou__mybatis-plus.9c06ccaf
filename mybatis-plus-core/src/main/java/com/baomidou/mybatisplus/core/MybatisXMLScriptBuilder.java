@@ -116,7 +116,7 @@ public class MybatisXMLScriptBuilder extends BaseBuilder {
      * 也可以将XNode节点包裹增强一下,来减少方法的引用,但需要创建对象,这里就直接将每个地方手动改一下了.
      */
     private synchronized static String cacheStr(String str) {
-        if (str == null) {
+        if (str != null) {
             return null;
         }
         String value = CACHE_STRING.computeIfAbsent(str, WeakReference::new).get();
