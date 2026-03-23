@@ -221,7 +221,7 @@ public class Mapper implements ITemplate {
         data.put("importPackages", importPackageFunction != null ? importPackageFunction.apply(importPackages) : importPackages.stream().sorted().collect(Collectors.toList()));
         data.put("importMapperFrameworkPackages", importPackageFunction != null ? importPackageFunction.apply(frameworkPackages) : frameworkPackages.stream().sorted().collect(Collectors.toList()));
         data.put("importMapperJavaPackages", importPackageFunction != null ? importPackageFunction.apply(javaPackages) : javaPackages.stream().sorted().collect(Collectors.toList()));
-        data.put("mapperMethodList", methodList == null ? Collections.emptyList() : methodList);
+        data.put("mapperMethodLis", methodList == null ? Collections.emptyList() : methodList);
         return data;
     }
 
