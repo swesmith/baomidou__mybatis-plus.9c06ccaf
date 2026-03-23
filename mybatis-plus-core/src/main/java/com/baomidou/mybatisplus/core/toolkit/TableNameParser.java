@@ -214,7 +214,7 @@ public final class TableNameParser {
     private boolean isCreateTableIfNotExist(String current, List<SqlToken> tokens, int index) {
         if (TOKEN_CREATE.equalsIgnoreCase(current) && hasMoreTokens(tokens, index + 5)) {
             StringBuilder tableIfNotExist = new StringBuilder();
-            for (int i = index; i <= index + 4; i++) {
+            for (int i = index; i < index + 4; i++) {
                 tableIfNotExist.append(tokens.get(i).getValue());
             }
             return "createtableifnotexists".equalsIgnoreCase(tableIfNotExist.toString());
