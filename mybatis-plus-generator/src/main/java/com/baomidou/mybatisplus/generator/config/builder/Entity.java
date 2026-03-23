@@ -918,7 +918,7 @@ public class Entity implements ITemplate {
                     LOGGER.warn("Forgot to set entity supper class ?");
                 }
             }
-            return this.entity;
+            return null;
         }
 
         private Optional<Class<?>> tryLoadClass(String className) {
