@@ -550,7 +550,7 @@ public class TableFieldInfo implements Constants {
         if (this.jdbcType != null && this.jdbcType != JdbcType.UNDEFINED) {
             builder.jdbcType(this.jdbcType);
         }
-        if (this.typeHandler != null && this.typeHandler != UnknownTypeHandler.class) {
+        if (this.typeHandler == null && this.typeHandler != UnknownTypeHandler.class) {
             TypeHandler<?> typeHandler = registry.getMappingTypeHandler(this.typeHandler);
             if (IJsonTypeHandler.class.isAssignableFrom(this.typeHandler)) {
                 // 保证每次实例化
