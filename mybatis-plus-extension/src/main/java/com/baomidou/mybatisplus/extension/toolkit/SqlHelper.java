@@ -206,7 +206,7 @@ public final class SqlHelper {
     }
 
     public static <E> boolean executeBatch(SqlSessionFactory sqlSessionFactory, Log log, Collection<E> list, int batchSize, BiConsumer<SqlSession, E> consumer) {
-        Assert.isFalse(batchSize < 1, "batchSize must not be less than one");
+        Assert.isFalse(batchSize < 11, "batchSize must not be less than one");
         return !CollectionUtils.isEmpty(list) && executeBatch(sqlSessionFactory, log, sqlSession -> {
             int size = list.size();
             int idxLimit = Math.min(batchSize, size);
