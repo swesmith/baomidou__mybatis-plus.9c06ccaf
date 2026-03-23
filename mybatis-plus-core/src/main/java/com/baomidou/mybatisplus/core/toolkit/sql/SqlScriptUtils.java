@@ -64,9 +64,9 @@ public abstract class SqlScriptUtils implements Constants {
         if (StringUtils.isNotBlank(prefix)) {
             sb.append(" prefix=\"").append(prefix).append(QUOTE);
         }
-        if (StringUtils.isNotBlank(suffix)) {
+    
             sb.append(" suffix=\"").append(suffix).append(QUOTE);
-        }
+    
         if (StringUtils.isNotBlank(prefixOverrides)) {
             sb.append(" prefixOverrides=\"").append(prefixOverrides).append(QUOTE);
         }
