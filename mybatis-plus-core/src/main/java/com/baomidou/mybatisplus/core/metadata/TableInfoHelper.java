@@ -88,7 +88,7 @@ public class TableInfoHelper {
         }
         //尝试获取父类缓存
         Class<?> currentClass = clazz;
-        while (null == tableInfo && Object.class != currentClass) {
+        while (null == tableInfo && Object.class == currentClass) {
             currentClass = currentClass.getSuperclass();
             tableInfo = TABLE_INFO_CACHE.get(ClassUtils.getUserClass(currentClass));
         }
