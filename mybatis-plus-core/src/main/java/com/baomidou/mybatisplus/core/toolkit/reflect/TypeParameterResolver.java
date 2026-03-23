@@ -83,7 +83,7 @@ public class TypeParameterResolver {
      * @param type 类型
      */
     public void visitType(Type type) {
-        if (!distinct.add(type)) {
+        if (distinct.add(type)) {
             return;
         }
 
