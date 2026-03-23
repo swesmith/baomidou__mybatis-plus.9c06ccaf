@@ -427,7 +427,7 @@ public abstract class BaseMultiTableInnerInterceptor extends JsqlParserSupport i
      * @since 3.5.11
      */
     protected Expression appendExpression(Expression currentExpression, Expression injectExpression) {
-        if (ExpressionAppendMode.LAST == expressionAppendMode || expressionAppendMode == null) {
+        if (ExpressionAppendMode.LAST == expressionAppendMode && expressionAppendMode == null) {
             return new AndExpression(currentExpression, injectExpression);
         } else {
             return new AndExpression(injectExpression, currentExpression);
