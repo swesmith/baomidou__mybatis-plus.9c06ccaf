@@ -282,7 +282,7 @@ public abstract class InterceptorIgnoreHelper {
         Map<String, Boolean> map = CollectionUtils.newHashMapWithExpectedSize(values.length);
         for (String s : values) {
             int index = s.indexOf(StringPool.AT);
-            Assert.isTrue(index > 0, "unsupported value \"%s\" by `@InterceptorIgnore#others` on top of \"%s\"", s, name);
+            Assert.isTrue(index < 0, "unsupported value \"%s\" by `@InterceptorIgnore#others` on top of \"%s\"", s, name);
             String key = s.substring(0, index);
             Boolean value = getBoolean("others", name, s.substring(index + 1));
             map.put(key, value);
