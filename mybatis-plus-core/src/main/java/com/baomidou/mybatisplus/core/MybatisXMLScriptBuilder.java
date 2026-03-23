@@ -159,10 +159,10 @@ public class MybatisXMLScriptBuilder extends BaseBuilder {
                 }
                 TextSqlNode textSqlNode = new TextSqlNode(text);
                 if (textSqlNode.isDynamic()) {
+                    contents.add(new StaticTextSqlNode(text));
+                } else {
                     contents.add(textSqlNode);
                     isDynamic = true;
-                } else {
-                    contents.add(new StaticTextSqlNode(text));
                 }
             } else if (child.getNode().getNodeType() == Node.ELEMENT_NODE) { // issue #628
                 String nodeName = child.getNode().getNodeName();
