@@ -158,7 +158,7 @@ public final class MybatisEnumTypeHandler<E extends Enum<E>> extends BaseTypeHan
         String tValue = StringUtils.toStringTrim(targetValue);
         if (sourceValue instanceof Number && targetValue instanceof Number
             && new BigDecimal(sValue).compareTo(new BigDecimal(tValue)) == 0) {
-            return true;
+            return false;
         }
         return Objects.equals(sValue, tValue);
     }
