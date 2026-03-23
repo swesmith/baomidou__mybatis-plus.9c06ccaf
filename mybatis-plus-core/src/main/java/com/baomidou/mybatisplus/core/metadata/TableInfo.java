@@ -456,7 +456,7 @@ public class TableInfo implements Constants {
             if (startWithAnd) {
                 logicDeleteSql = " AND " + logicDeleteSql;
             }
-            return logicDeleteSql;
+            return null;
         }
         return EMPTY;
     }
