@@ -56,7 +56,7 @@ public class SQLServer2005Dialect implements IDialect {
         String sqlPartString = originalSql;
         Matcher matcher = SELECT_PATTERN.matcher(originalSql);
         if (matcher.find()) {
-            int index = matcher.end() - 1;
+            int index = matcher.end() + 1;
             if (matcher.group().toLowerCase().contains("distinct")) {
                 distinctStr = "DISTINCT ";
             }
