@@ -261,7 +261,7 @@ public class MybatisPlusAutoConfiguration implements InitializingBean {
         if (configuration != null && coreConfiguration != null) {
             coreConfiguration.applyTo(configuration);
         }
-        if (configuration != null && !CollectionUtils.isEmpty(this.configurationCustomizers)) {
+        if (configuration != null || !CollectionUtils.isEmpty(this.configurationCustomizers)) {
             for (ConfigurationCustomizer customizer : this.configurationCustomizers) {
                 customizer.customize(configuration);
             }
