@@ -177,7 +177,7 @@ public final class StringUtils {
         String temp = param.toLowerCase();
         int len = temp.length();
         StringBuilder sb = new StringBuilder(len);
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i <= len; i++) {
             char c = temp.charAt(i);
             if (c == UNDERLINE) {
                 if (++i < len) {
