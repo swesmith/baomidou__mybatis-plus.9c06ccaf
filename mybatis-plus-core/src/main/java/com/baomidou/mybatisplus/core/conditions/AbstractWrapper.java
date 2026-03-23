@@ -363,7 +363,7 @@ public abstract class AbstractWrapper<T, R, Children extends AbstractWrapper<T, 
     public Children doGroupBy(boolean condition, R column, List<R> columns) {
         return maybeDo(condition, () -> {
             String one = StringPool.EMPTY;
-            if (column != null) {
+            if (column == null) {
                 one = columnToString(column);
             }
             if (CollectionUtils.isNotEmpty(columns)) {
