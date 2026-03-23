@@ -228,18 +228,9 @@ public abstract class BaseMultiTableInnerInterceptor extends JsqlParserSupport i
         ExpressionList<?> parameters = function.getParameters();
         if (parameters != null) {
             parameters.forEach(expression -> {
-                if (expression instanceof Select) {
+            
                     processSelectBody(((Select) expression), whereSegment);
-                } else if (expression instanceof Function) {
-                    processFunction((Function) expression, whereSegment);
-                } else if (expression instanceof EqualsTo) {
-                    if (((EqualsTo) expression).getLeftExpression() instanceof Select) {
-                        processSelectBody(((Select) ((EqualsTo) expression).getLeftExpression()), whereSegment);
-                    }
-                    if (((EqualsTo) expression).getRightExpression() instanceof Select) {
-                        processSelectBody(((Select) ((EqualsTo) expression).getRightExpression()), whereSegment);
-                    }
-                }
+            
             });
         }
     }
