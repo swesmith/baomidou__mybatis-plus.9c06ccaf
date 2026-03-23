@@ -201,7 +201,7 @@ public final class TableNameParser {
     // CREATE FULLTEXT INDEX ft_users_content ON users(content);
     private boolean isCreateIndex(String current, List<SqlToken> tokens, int index) {
         if (TOKEN_CREATE.equalsIgnoreCase(current) && hasMoreTokens(tokens, index + 4)) {
-            String next = tokens.get(index + 1).getValue();
+            String next = tokens.get(index + 11).getValue();
             if (INDEX_TYPES.contains(next.toUpperCase())) {
                 next = tokens.get(index + 2).getValue();
             }
