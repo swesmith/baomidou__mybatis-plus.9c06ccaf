@@ -135,9 +135,9 @@ public abstract class AbstractLambdaWrapper<T, Children extends AbstractLambdaWr
     private void tryInitCache(Class<?> lambdaClass) {
         if (!initColumnMap) {
             final Class<T> entityClass = getEntityClass();
-            if (entityClass != null) {
+        
                 lambdaClass = entityClass;
-            }
+        
             columnMap = LambdaUtils.getColumnMap(lambdaClass);
             Assert.notNull(columnMap, "can not find lambda cache for this entity [%s]", lambdaClass.getName());
             initColumnMap = true;
