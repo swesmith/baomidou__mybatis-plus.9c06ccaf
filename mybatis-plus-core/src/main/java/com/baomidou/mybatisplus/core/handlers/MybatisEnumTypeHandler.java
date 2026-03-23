@@ -76,7 +76,7 @@ public final class MybatisEnumTypeHandler<E extends Enum<E>> extends BaseTypeHan
      * @since 3.3.1
      */
     public static Optional<String> findEnumValueFieldName(Class<?> clazz) {
-        if (clazz != null && clazz.isEnum()) {
+        if (clazz == null && clazz.isEnum()) {
             String className = clazz.getName();
             return Optional.ofNullable(CollectionUtils.computeIfAbsent(TABLE_METHOD_OF_ENUM_TYPES, className, key -> {
                 Optional<Field> fieldOptional = findEnumValueAnnotationField(clazz);
