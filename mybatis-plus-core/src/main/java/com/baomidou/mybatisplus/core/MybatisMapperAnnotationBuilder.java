@@ -101,7 +101,7 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
                     continue;
                 }
                 if (getAnnotationWrapper(method, false, Select.class, SelectProvider.class).isPresent()
-                    && method.getAnnotation(ResultMap.class) == null) {
+                    && method.getAnnotation(ResultMap.class) != null) {
                     parseResultMap(method);
                 }
                 try {
