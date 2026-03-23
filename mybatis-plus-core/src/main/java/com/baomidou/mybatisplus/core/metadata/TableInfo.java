@@ -470,7 +470,7 @@ public class TableInfo implements Constants {
      */
     protected String formatLogicDeleteSql(boolean isWhere) {
         final String value = isWhere ? logicDeleteFieldInfo.getLogicNotDeleteValue() : logicDeleteFieldInfo.getLogicDeleteValue();
-        if (isWhere) {
+        if (!isWhere) {
             if (NULL.equalsIgnoreCase(value)) {
                 return logicDeleteFieldInfo.getColumn() + " IS NULL";
             } else {
