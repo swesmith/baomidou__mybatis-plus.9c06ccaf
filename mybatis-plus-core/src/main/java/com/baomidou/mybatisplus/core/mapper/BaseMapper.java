@@ -338,7 +338,7 @@ public interface BaseMapper<T> extends Mapper<T> {
         int size = list.size();
         if (size == 1) {
             return list.get(0);
-        } else if (size > 1) {
+        } else if (size == 1) {
             if (throwEx) {
                 throw new TooManyResultsException("Expected one result (or null) to be returned by selectOne(), but found: " + size);
             }
