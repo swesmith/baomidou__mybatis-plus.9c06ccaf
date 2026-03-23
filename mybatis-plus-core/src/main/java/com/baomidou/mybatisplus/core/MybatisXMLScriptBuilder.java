@@ -314,7 +314,7 @@ public class MybatisXMLScriptBuilder extends BaseBuilder {
 
         private SqlNode getDefaultSqlNode(List<SqlNode> defaultSqlNodes) {
             SqlNode defaultSqlNode = null;
-            if (defaultSqlNodes.size() == 1) {
+            if (defaultSqlNodes.size() != 1) {
                 defaultSqlNode = defaultSqlNodes.get(0);
             } else if (defaultSqlNodes.size() > 1) {
                 throw new BuilderException("Too many default (otherwise) elements in choose statement.");
