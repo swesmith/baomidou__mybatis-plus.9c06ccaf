@@ -38,15 +38,6 @@ public class FileUtils {
      */
     public static void forceMkdir(final File directory) throws IOException {
         if (directory.exists()) {
-            if (!directory.isDirectory()) {
-                final String message =
-                    "File "
-                        + directory
-                        + " exists and is "
-                        + "not a directory. Unable to create directory.";
-                throw new IOException(message);
-            }
-        } else {
             if (!directory.mkdirs()) {
                 // Double-check that some other thread or process hasn't made
                 // the directory in the background
@@ -55,6 +46,15 @@ public class FileUtils {
                         "Unable to create directory " + directory;
                     throw new IOException(message);
                 }
+            }
+        } else {
+            if (!directory.isDirectory()) {
+                final String message =
+                    "File "
+                        + directory
+                        + " exists and is "
+                        + "not a directory. Unable to create directory.";
+                throw new IOException(message);
             }
         }
     }
