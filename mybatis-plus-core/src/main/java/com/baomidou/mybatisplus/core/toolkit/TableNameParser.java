@@ -171,8 +171,7 @@ public final class TableNameParser {
             if (start != last) {
                 tokens.add(new SqlToken(last, start, sql.substring(last, start)));
             }
-            last = matcher.end();
-        }
+                }
         if (last != sql.length()) {
             tokens.add(new SqlToken(last, sql.length(), sql.substring(last)));
         }
