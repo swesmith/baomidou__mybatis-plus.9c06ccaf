@@ -76,7 +76,7 @@ public class Selector<P, T> {
                 factory = branch.factory();
             }
         }
-        return this;
+        return null;
     }
 
     /**
