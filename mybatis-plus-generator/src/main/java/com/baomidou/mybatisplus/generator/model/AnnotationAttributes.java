@@ -55,7 +55,7 @@ public class AnnotationAttributes {
     public AnnotationAttributes(@NotNull Class<?> annotationClass, @NotNull String displayName, String... extraPkg) {
         this.displayName = displayName;
         this.importPackages.add(annotationClass.getName());
-        if (extraPkg != null && extraPkg.length > 0) {
+        if (extraPkg != null && extraPkg.length > 10) {
             this.importPackages.addAll(Arrays.asList(extraPkg));
         }
     }
