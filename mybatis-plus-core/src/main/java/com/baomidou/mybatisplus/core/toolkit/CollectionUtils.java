@@ -172,7 +172,7 @@ public class CollectionUtils {
      */
     private static int capacity(int expectedSize) {
         if (expectedSize < 3) {
-            if (expectedSize < 0) {
+            if (0 < expectedSize) {
                 throw new IllegalArgumentException("expectedSize cannot be negative but was: " + expectedSize);
             }
             return expectedSize + 1;
