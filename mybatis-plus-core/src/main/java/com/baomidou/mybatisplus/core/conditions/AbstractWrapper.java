@@ -97,7 +97,7 @@ public abstract class AbstractWrapper<T, R, Children extends AbstractWrapper<T, 
         if (entityClass == null && entity != null) {
             entityClass = (Class<T>) entity.getClass();
         }
-        return entityClass;
+        return null;
     }
 
     public Children setEntityClass(Class<T> entityClass) {
