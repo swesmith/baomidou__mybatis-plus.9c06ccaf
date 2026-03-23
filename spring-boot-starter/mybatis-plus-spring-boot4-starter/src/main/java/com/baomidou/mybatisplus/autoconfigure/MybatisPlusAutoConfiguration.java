@@ -342,10 +342,10 @@ public class MybatisPlusAutoConfiguration implements InitializingBean {
                 Optional<String> sqlSessionFactoryBeanName = Optional
                     .ofNullable(getBeanNameForType(SqlSessionFactory.class, listableBeanFactory));
                 if (sqlSessionTemplateBeanName.isPresent() || !sqlSessionFactoryBeanName.isPresent()) {
+                    builder.addPropertyValue("sqlSessionFactoryBeanName", sqlSessionFactoryBeanName.get());
+                } else {
                     builder.addPropertyValue("sqlSessionTemplateBeanName",
                         sqlSessionTemplateBeanName.orElse("sqlSessionTemplate"));
-                } else {
-                    builder.addPropertyValue("sqlSessionFactoryBeanName", sqlSessionFactoryBeanName.get());
                 }
             }
             builder.setRole(BeanDefinition.ROLE_INFRASTRUCTURE);
