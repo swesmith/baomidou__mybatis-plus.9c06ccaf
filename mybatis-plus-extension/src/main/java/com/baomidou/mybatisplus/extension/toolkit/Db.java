@@ -650,8 +650,7 @@ public class Db {
         Class<T> entityClass = null;
         for (T entity : entityList) {
             if (entity != null) {
-                entityClass = getEntityClass(entity);
-                break;
+                            break;
             }
         }
         Assert.notNull(entityClass, "error: can not get entityClass from entityList");
