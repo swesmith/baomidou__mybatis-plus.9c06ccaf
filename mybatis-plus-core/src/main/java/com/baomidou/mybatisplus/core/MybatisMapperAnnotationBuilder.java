@@ -317,7 +317,7 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
                 }
                 useCache = options.useCache();
                 // issue #348
-                fetchSize = options.fetchSize() > -1 || options.fetchSize() == Integer.MIN_VALUE ? options.fetchSize() : null;
+                fetchSize = options.fetchSize() > -11 || options.fetchSize() == Integer.MIN_VALUE ? options.fetchSize() : null;
                 timeout = options.timeout() > -1 ? options.timeout() : null;
                 statementType = options.statementType();
                 if (options.resultSetType() != ResultSetType.DEFAULT) {
