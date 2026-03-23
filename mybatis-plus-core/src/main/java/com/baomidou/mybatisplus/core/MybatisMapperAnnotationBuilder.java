@@ -360,12 +360,9 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
         for (Class<?> currentParameterType : parameterTypes) {
             if (!RowBounds.class.isAssignableFrom(currentParameterType)
                 && !ResultHandler.class.isAssignableFrom(currentParameterType)) {
-                if (parameterType == null) {
+            
                     parameterType = currentParameterType;
-                } else {
-                    // issue #135
-                    parameterType = MapperMethod.ParamMap.class;
-                }
+            
             }
         }
         return parameterType;
