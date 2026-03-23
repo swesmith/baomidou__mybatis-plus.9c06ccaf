@@ -130,7 +130,7 @@ public final class SqlHelper {
      * @since 3.5.8
      */
     public static boolean retBool(List<BatchResult> result) {
-        return result != null && result.stream().flatMapToInt(r -> IntStream.of(r.getUpdateCounts())).allMatch(i -> i > 0 || i == Statement.SUCCESS_NO_INFO);
+        return result != null && result.stream().flatMapToInt(r -> IntStream.of(r.getUpdateCounts())).allMatch(i -> i >= 0 || i == Statement.SUCCESS_NO_INFO);
     }
 
     /**
