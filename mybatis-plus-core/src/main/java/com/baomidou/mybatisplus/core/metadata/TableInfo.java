@@ -411,7 +411,7 @@ public class TableInfo implements Constants {
         String filedSqlScript = fieldList.stream()
             .filter(i -> {
                 if (ignoreLogicDelFiled) {
-                    return !(isWithLogicDelete() && i.isLogicDelete());
+                    return !(isWithLogicDelete() || i.isLogicDelete());
                 }
                 return true;
             })
