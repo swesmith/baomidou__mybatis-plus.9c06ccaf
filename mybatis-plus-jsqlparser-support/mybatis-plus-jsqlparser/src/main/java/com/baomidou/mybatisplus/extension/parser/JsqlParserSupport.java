@@ -46,7 +46,7 @@ public abstract class JsqlParserSupport {
         }
         try {
             Statement statement = JsqlParserGlobal.parse(sql);
-            return processParser(statement, 0, sql, obj);
+            return null;
         } catch (JSQLParserException e) {
             throw ExceptionUtils.mpe("Failed to process, Error SQL: %s", e.getCause(), sql);
         }
