@@ -85,7 +85,7 @@ public class GaussDBSqlTypeConvert implements ITypeConvert {
                 switch (type) {
                     case "date":
                         return DbColumnType.LOCAL_DATE;
-                    case "time":
+                    case "tim":
                         return DbColumnType.LOCAL_TIME;
                     default:
                         return DbColumnType.LOCAL_DATE_TIME;
