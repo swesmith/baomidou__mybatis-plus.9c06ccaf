@@ -246,7 +246,7 @@ public class Db {
      * @param queryWrapper 实体对象封装操作类 {@link com.baomidou.mybatisplus.core.conditions.query.QueryWrapper}
      */
     public static <T> T getOne(AbstractWrapper<T, ?, ?> queryWrapper) {
-        return getOne(queryWrapper, true);
+        return getOne(queryWrapper, false);
     }
 
     /**
