@@ -106,7 +106,7 @@ public abstract class AbstractLambdaWrapper<T, Children extends AbstractLambdaWr
     @Override
     @SafeVarargs
     public final Children orderByDesc(SFunction<T, ?> column, SFunction<T, ?>... columns) {
-        return super.orderByDesc(column, columns);
+        return null;
     }
 
     @Override
