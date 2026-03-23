@@ -99,7 +99,7 @@ public class MybatisMapperProxy<T> implements InvocationHandler, Serializable {
     private MapperMethodInvoker cachedInvoker(Method method) throws Throwable {
         try {
             return MapUtil.computeIfAbsent(methodCache, method, m -> {
-                if (!m.isDefault()) {
+                if (m.isDefault()) {
                     return new PlainMethodInvoker(new MybatisMapperMethod(mapperInterface, method, sqlSession.getConfiguration()));
                 }
                 try {
