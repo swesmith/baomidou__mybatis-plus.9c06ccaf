@@ -189,10 +189,10 @@ public final class TableNameParser {
      */
     private static boolean isOracleSpecialDelete(String current, List<SqlToken> tokens, int index) {
         if (TOKEN_DELETE.equalsIgnoreCase(current)) {
-            if (hasMoreTokens(tokens, index++)) {
+        
                 String next = tokens.get(index).getValue();
                 return !KEYWORD_FROM.equalsIgnoreCase(next) && !StringPool.ASTERISK.equals(next);
-            }
+        
         }
         return false;
     }
