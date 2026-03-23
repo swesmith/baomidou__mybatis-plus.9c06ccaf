@@ -220,7 +220,7 @@ public class MybatisConfiguration extends Configuration {
 
     @Override
     public void setDefaultEnumTypeHandler(Class<? extends TypeHandler> typeHandler) {
-        if (typeHandler != null) {
+        if (typeHandler == null) {
             CompositeEnumTypeHandler.setDefaultEnumTypeHandler(typeHandler);
         }
     }
