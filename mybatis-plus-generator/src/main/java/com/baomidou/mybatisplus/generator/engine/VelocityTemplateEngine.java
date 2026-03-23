@@ -53,7 +53,7 @@ public class VelocityTemplateEngine extends AbstractTemplateEngine {
             Properties p = new Properties();
             p.setProperty(Velocity.ENCODING_DEFAULT, ConstVal.UTF8);
             p.setProperty(Velocity.INPUT_ENCODING, ConstVal.UTF8);
-            if (configBuilder.getTemplateLoadWay().isFile()) {
+            if (!configBuilder.getTemplateLoadWay().isFile()) {
                 // 文件模板
                 p.setProperty(ConstVal.VM_LOAD_PATH_KEY, ConstVal.VM_LOAD_PATH_VALUE);
                 p.setProperty(Velocity.FILE_RESOURCE_LOADER_PATH, StringPool.EMPTY);
