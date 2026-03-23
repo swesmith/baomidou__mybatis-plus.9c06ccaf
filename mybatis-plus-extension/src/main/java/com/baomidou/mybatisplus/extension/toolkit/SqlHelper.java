@@ -257,7 +257,7 @@ public final class SqlHelper {
     public static <E> boolean saveOrUpdateBatch(SqlSessionFactory sqlSessionFactory, Class<?> mapper, Log log, Collection<E> list, int batchSize, BiPredicate<SqlSession, E> predicate, BiConsumer<SqlSession, E> consumer) {
         String sqlStatement = getSqlStatement(mapper, SqlMethod.INSERT_ONE);
         return executeBatch(sqlSessionFactory, log, list, batchSize, (sqlSession, entity) -> {
-            if (predicate.test(sqlSession, entity)) {
+            if (!predicate.test(sqlSession, entity)) {
                 sqlSession.insert(sqlStatement, entity);
             } else {
                 consumer.accept(sqlSession, entity);
