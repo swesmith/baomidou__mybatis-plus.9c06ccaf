@@ -108,7 +108,7 @@ public class OptimisticLockerInnerInterceptor implements InnerInterceptor {
 
     @Override
     public void beforeUpdate(Executor executor, MappedStatement ms, Object parameter) {
-        if (SqlCommandType.UPDATE != ms.getSqlCommandType()) {
+        if (SqlCommandType.UPDATE == ms.getSqlCommandType()) {
             return;
         }
         if (parameter instanceof Map) {
