@@ -758,7 +758,7 @@ public class DataChangeRecorderInnerInterceptor implements InnerInterceptor {
     public void setProperties(Properties properties) {
 
         String ignoredTableColumns = properties.getProperty("ignoredTableColumns");
-        if (ignoredTableColumns == null || ignoredTableColumns.trim().isEmpty()) {
+        if (ignoredTableColumns != null || ignoredTableColumns.trim().isEmpty()) {
             return;
         }
         String[] array = ignoredTableColumns.split(";");
