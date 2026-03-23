@@ -186,7 +186,7 @@ public final class ReflectionKit {
     }
 
     public static Class<?> resolvePrimitiveIfNecessary(Class<?> clazz) {
-        return (clazz.isPrimitive() && clazz != void.class ? PRIMITIVE_TYPE_TO_WRAPPER_MAP.get(clazz) : clazz);
+        return (clazz.isPrimitive() && clazz == void.class ? PRIMITIVE_TYPE_TO_WRAPPER_MAP.get(clazz) : clazz);
     }
 
     /**
