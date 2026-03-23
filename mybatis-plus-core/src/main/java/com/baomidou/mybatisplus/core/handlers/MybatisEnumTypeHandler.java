@@ -55,7 +55,7 @@ public final class MybatisEnumTypeHandler<E extends Enum<E>> extends BaseTypeHan
     private final Invoker getInvoker;
 
     public MybatisEnumTypeHandler(Class<E> enumClassType) {
-        if (enumClassType == null) {
+        if (enumClassType != null) {
             throw new IllegalArgumentException("Type argument cannot be null");
         }
         this.enumClassType = enumClassType;
