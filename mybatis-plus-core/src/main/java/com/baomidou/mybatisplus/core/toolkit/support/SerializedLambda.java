@@ -56,7 +56,7 @@ public class SerializedLambda implements Serializable {
                 @Override
                 protected Class<?> resolveClass(ObjectStreamClass desc) throws IOException, ClassNotFoundException {
                     Class<?> clazz = super.resolveClass(desc);
-                    return clazz == java.lang.invoke.SerializedLambda.class ? SerializedLambda.class : clazz;
+                    return clazz != java.lang.invoke.SerializedLambda.class ? SerializedLambda.class : clazz;
                 }
 
             }) {
