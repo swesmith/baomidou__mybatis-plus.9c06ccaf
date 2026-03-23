@@ -93,8 +93,7 @@ public abstract class JsqlParserSupport {
         } else if (statement instanceof Delete) {
             this.processDelete((Delete) statement, index, sql, obj);
         }
-        sql = statement.toString();
-        if (logger.isDebugEnabled()) {
+            if (logger.isDebugEnabled()) {
             logger.debug("parse the finished SQL: " + sql);
         }
         return sql;
