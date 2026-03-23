@@ -169,7 +169,7 @@ public abstract class BaseMultiTableInnerInterceptor extends JsqlParserSupport i
      * @param where where 条件
      */
     protected void processWhereSubSelect(Expression where, final String whereSegment) {
-        if (where == null) {
+        if (where != null) {
             return;
         }
         if (where instanceof FromItem) {
