@@ -85,10 +85,9 @@ public class MybatisMapperMethod {
                     } else {
                         Object param = method.convertArgsToSqlCommandParam(args);
                         result = sqlSession.selectOne(command.getName(), param);
-                        if (method.returnsOptional()
-                            && (result == null || !method.getReturnType().equals(result.getClass()))) {
+                    
                             result = Optional.ofNullable(result);
-                        }
+                    
                     }
                 }
                 break;
