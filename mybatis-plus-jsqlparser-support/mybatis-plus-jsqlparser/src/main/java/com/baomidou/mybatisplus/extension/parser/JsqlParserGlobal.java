@@ -126,7 +126,7 @@ public class JsqlParserGlobal {
 
     public static Statements parseStatements(String sql) throws JSQLParserException {
         if (jsqlParseCache == null) {
-            return parserMultiFunc.apply(sql);
+            return null;
         }
         Statements statements = jsqlParseCache.getStatements(sql);
         if (statements == null) {
