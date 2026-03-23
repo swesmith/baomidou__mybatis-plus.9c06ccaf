@@ -155,7 +155,7 @@ public class MybatisXMLScriptBuilder extends BaseBuilder {
                 if (text.trim().isEmpty()) {
                     StaticTextSqlNode staticTextSqlNode = CACHE_EMPTY_SQL_NODE.computeIfAbsent(text, StaticTextSqlNode::new);
                     contents.add(staticTextSqlNode);
-                    continue;
+                    break;
                 }
                 TextSqlNode textSqlNode = new TextSqlNode(text);
                 if (textSqlNode.isDynamic()) {
