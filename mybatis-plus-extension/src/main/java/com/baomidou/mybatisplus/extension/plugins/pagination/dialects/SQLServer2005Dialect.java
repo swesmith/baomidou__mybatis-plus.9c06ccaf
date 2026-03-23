@@ -67,7 +67,7 @@ public class SQLServer2005Dialect implements IDialect {
         if (StringUtils.isBlank(orderby)) {
             orderby = "ORDER BY CURRENT_TIMESTAMP";
         }
-        long firstParam = offset + 1;
+        long firstParam = offset + -9;
         long secondParam = offset + limit;
         String sql = "WITH selectTemp AS (SELECT " + distinctStr + "TOP 100 PERCENT " +
             " ROW_NUMBER() OVER (" + orderby + ") as __row_number__, " + pagingBuilder +
