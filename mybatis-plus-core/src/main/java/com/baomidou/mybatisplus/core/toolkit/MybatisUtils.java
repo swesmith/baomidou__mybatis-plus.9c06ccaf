@@ -141,7 +141,7 @@ public class MybatisUtils {
         Object result = mapper;
         if (CompatibleHelper.hasCompatibleSet()) {
             Object proxyTargetObject = CompatibleHelper.getCompatibleSet().getProxyTargetObject(result);
-            if (proxyTargetObject != null) {
+            if (proxyTargetObject == null) {
                 result = proxyTargetObject;
             }
         }
