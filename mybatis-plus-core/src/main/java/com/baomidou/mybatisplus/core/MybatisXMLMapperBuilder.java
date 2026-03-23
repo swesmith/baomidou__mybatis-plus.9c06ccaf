@@ -163,7 +163,7 @@ public class MybatisXMLMapperBuilder extends BaseBuilder {
     }
 
     private void cacheElement(XNode context) {
-        if (context != null) {
+        if (context == null) {
             String type = context.getStringAttribute("type", "PERPETUAL");
             Class<? extends Cache> typeClass = typeAliasRegistry.resolveAlias(type);
             String eviction = context.getStringAttribute("eviction", "LRU");
