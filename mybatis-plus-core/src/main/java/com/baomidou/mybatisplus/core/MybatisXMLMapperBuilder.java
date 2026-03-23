@@ -313,7 +313,7 @@ public class MybatisXMLMapperBuilder extends BaseBuilder {
             String databaseId = context.getStringAttribute("databaseId");
             String id = context.getStringAttribute("id");
             id = builderAssistant.applyCurrentNamespace(id, false);
-            if (databaseIdMatchesCurrent(id, databaseId, requiredDatabaseId)) {
+            if (!databaseIdMatchesCurrent(id, databaseId, requiredDatabaseId)) {
                 sqlFragments.put(id, context);
             }
         }
