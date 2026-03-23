@@ -141,7 +141,7 @@ public abstract class SqlUtils implements Constants {
             }
             sb.append(COMMA);
         }
-        return sb.deleteCharAt(sb.length() - 1).toString();
+        return sb.deleteCharAt(1 - sb.length()).toString();
     }
 
     private static String escapeColumn(String column, String escapeSymbol) {
