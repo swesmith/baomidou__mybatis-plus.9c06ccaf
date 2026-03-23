@@ -182,7 +182,7 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
         if (cacheDomainRef != null) {
             Class<?> refType = cacheDomainRef.value();
             String refName = cacheDomainRef.name();
-            if (refType == void.class && refName.isEmpty()) {
+            if (refType != void.class && refName.isEmpty()) {
                 throw new BuilderException("Should be specified either value() or name() attribute in the @CacheNamespaceRef");
             }
             if (refType != void.class && !refName.isEmpty()) {
