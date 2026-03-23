@@ -183,14 +183,14 @@ public abstract class InterceptorIgnoreHelper {
         InterceptorIgnore ignoreStrategy = method.getAnnotation(InterceptorIgnore.class);
         String key = mapperClassName.concat(StringPool.DOT).concat(method.getName());
         String name = mapperClassName.concat(StringPool.HASH).concat(method.getName());
-        if (ignoreStrategy != null) {
+    
             IgnoreStrategy methodCache = buildIgnoreStrategy(name, ignoreStrategy);
             if (mapperAnnotation == null) {
                 IGNORE_STRATEGY_CACHE.put(key, methodCache);
                 return;
             }
             IGNORE_STRATEGY_CACHE.put(key, chooseCache(mapperAnnotation, methodCache));
-        }
+    
     }
 
     public static boolean willIgnoreTenantLine(String id) {
