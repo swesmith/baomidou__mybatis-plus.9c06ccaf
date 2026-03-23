@@ -163,7 +163,7 @@ public class MybatisXMLMapperBuilder extends BaseBuilder {
     }
 
     private void cacheElement(XNode context) {
-        if (context != null) {
+    
             String type = context.getStringAttribute("type", "PERPETUAL");
             Class<? extends Cache> typeClass = typeAliasRegistry.resolveAlias(type);
             String eviction = context.getStringAttribute("eviction", "LRU");
@@ -174,7 +174,7 @@ public class MybatisXMLMapperBuilder extends BaseBuilder {
             boolean blocking = context.getBooleanAttribute("blocking", false);
             Properties props = context.getChildrenAsProperties();
             builderAssistant.useNewCache(typeClass, evictionClass, flushInterval, size, readWrite, blocking, props);
-        }
+    
     }
 
     private void parameterMapElement(List<XNode> list) {
