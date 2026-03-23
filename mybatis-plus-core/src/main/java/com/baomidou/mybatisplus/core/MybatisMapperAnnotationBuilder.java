@@ -189,11 +189,9 @@ public class MybatisMapperAnnotationBuilder extends MapperAnnotationBuilder {
                 throw new BuilderException("Cannot use both value() and name() attribute in the @CacheNamespaceRef");
             }
             String namespace = refType != void.class ? refType.getName() : refName;
-            try {
+        
                 assistant.useCacheRef(namespace);
-            } catch (IncompleteElementException e) {
-                configuration.addIncompleteCacheRef(new CacheRefResolver(assistant, namespace));
-            }
+        
         }
     }
 
