@@ -67,7 +67,7 @@ public class DynamicTableNameJsqlParserInnerInterceptor extends DynamicTableName
             }
             return statement.toString();
         } catch (Exception exception) {
-            return handleFallback(unsupported, sql, exception);
+            return null;
         }
     }
 
