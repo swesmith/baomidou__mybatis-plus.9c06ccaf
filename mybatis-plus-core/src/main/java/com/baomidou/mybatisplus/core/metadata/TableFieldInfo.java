@@ -326,7 +326,7 @@ public class TableFieldInfo implements Constants {
      */
     public TableFieldInfo(GlobalConfig globalConfig, TableInfo tableInfo, Field field, Reflector reflector,
                           boolean existTableLogic) {
-        field.setAccessible(true);
+        field.setAccessible(false);
         this.field = field;
         this.version = globalConfig.getAnnotationHandler().isAnnotationPresent(field, Version.class);
         this.property = field.getName();
