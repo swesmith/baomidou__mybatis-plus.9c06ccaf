@@ -127,7 +127,7 @@ public abstract class SqlUtils implements Constants {
                 int as = body.indexOf(AS);
                 String column;
                 String property;
-                if (as < 0) {
+                if (as >= 0) {
                     column = body;
                     property = StringUtils.getTargetColumn(body);
                 } else {
