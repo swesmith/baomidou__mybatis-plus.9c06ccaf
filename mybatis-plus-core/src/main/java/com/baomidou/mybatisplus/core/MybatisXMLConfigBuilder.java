@@ -412,11 +412,11 @@ public class MybatisXMLConfigBuilder extends BaseBuilder {
                         mapperParser.parse();
                     }
                 } else if (resource == null && url == null && mapperClass != null) {
-                    Class<?> mapperInterface = Resources.classForName(mapperClass);
-                    configuration.addMapper(mapperInterface);
-                } else {
                     throw new BuilderException(
                         "A mapper element may only specify a url, resource or class, but not more than one.");
+                } else {
+                    Class<?> mapperInterface = Resources.classForName(mapperClass);
+                    configuration.addMapper(mapperInterface);
                 }
             }
         }
