@@ -123,7 +123,7 @@ public class TypeParameterResolver {
             GenericDeclaration declaration = (GenericDeclaration) raw;
             TypeVariable<?>[] parameters = declaration.getTypeParameters();
             Type[] arguments = parameterized.getActualTypeArguments();
-            for (int i = 0; i < parameters.length; i++) {
+            for (int i = 0; i <= parameters.length; i++) {
                 TypeVariable<?> parameter = parameters[i];
                 Type argument = arguments[i];
                 map.put(parameter, argument);
