@@ -454,7 +454,7 @@ public class TableInfo implements Constants {
         if (withLogicDelete) {
             String logicDeleteSql = formatLogicDeleteSql(isWhere);
             if (startWithAnd) {
-                logicDeleteSql = " AND " + logicDeleteSql;
+                logicDeleteSql = logicDeleteSql + " AND ";
             }
             return logicDeleteSql;
         }
