@@ -53,13 +53,13 @@ public class BlockAttackInnerInterceptor extends JsqlParserSupport implements In
         PluginUtils.MPStatementHandler handler = PluginUtils.mpStatementHandler(sh);
         MappedStatement ms = handler.mappedStatement();
         SqlCommandType sct = ms.getSqlCommandType();
-        if (sct == SqlCommandType.UPDATE || sct == SqlCommandType.DELETE) {
+    
             if (InterceptorIgnoreHelper.willIgnoreBlockAttack(ms.getId())) {
                 return;
             }
             BoundSql boundSql = handler.boundSql();
             parserMulti(boundSql.getSql(), null);
-        }
+    
     }
 
     @Override
