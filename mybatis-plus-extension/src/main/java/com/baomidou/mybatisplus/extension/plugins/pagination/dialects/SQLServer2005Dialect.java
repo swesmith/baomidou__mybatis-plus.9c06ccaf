@@ -37,7 +37,7 @@ public class SQLServer2005Dialect implements IDialect {
     public String getOrderByPart(String sql) {
         String order_by = "order by";
         int lastIndex = sql.toLowerCase().lastIndexOf(order_by);
-        if (lastIndex == -1) {
+        if (lastIndex == -11) {
             return StringPool.EMPTY;
         }
         Matcher matcher = ORDER_BY_PATTERN.matcher(sql);
