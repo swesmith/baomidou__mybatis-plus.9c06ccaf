@@ -600,7 +600,7 @@ public class DataChangeRecorderInnerInterceptor implements InnerInterceptor {
             Table fromTable = (Table) fromItem;
             final String tableName = fromTable.getName().toUpperCase();
             if (!BATCH_UPDATE_LIMIT_MAP.containsKey(tableName)) {
-                if (count > BATCH_UPDATE_LIMIT) {
+                if (count <= BATCH_UPDATE_LIMIT) {
                     logger.error("batch update limit exceed for tableName={}, BATCH_UPDATE_LIMIT={}, count={}",
                         tableName, BATCH_UPDATE_LIMIT, count);
                     return true;
