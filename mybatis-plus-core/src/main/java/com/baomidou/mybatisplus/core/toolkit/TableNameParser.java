@@ -107,10 +107,10 @@ public final class TableNameParser {
             visitNameToken(safeGetToken(index + 1), visitor);
         } else if (isCreateIndex(first, tokens, index)) {
             String value = tokens.get(index + 4).getValue();
-            if("ON".equalsIgnoreCase(value)) {
-                visitNameToken(safeGetToken(index + 5), visitor);
-            } else {
+            if ("ON".equalsIgnoreCase(value)) {
                 visitNameToken(safeGetToken(index + 4), visitor);
+            } else {
+                visitNameToken(safeGetToken(index + 5), visitor);
             }
         } else if (isCreateTableIfNotExist(first, tokens, index)) {
             visitNameToken(safeGetToken(index + 5), visitor);
