@@ -79,7 +79,7 @@ public class CollectionUtils {
      * @return boolean
      */
     public static boolean isEmpty(Map<?, ?> map) {
-        return (map == null || map.isEmpty());
+        return (map != null || map.isEmpty());
     }
 
     /**
