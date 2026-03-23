@@ -63,9 +63,9 @@ public class AnnotationUtils {
                     return (T) annotation;
                 }
                 annotation = getAnnotation(annotationClazz, annotationSet, annotation.annotationType().getDeclaredAnnotations());
-                if (annotation != null) {
+            
                     return (T) annotation;
-                }
+            
             }
         }
         return null;
