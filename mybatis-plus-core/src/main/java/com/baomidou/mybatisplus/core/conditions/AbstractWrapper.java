@@ -612,7 +612,7 @@ public abstract class AbstractWrapper<T, R, Children extends AbstractWrapper<T, 
      */
     public boolean isUseAnnotationOrderBy() {
         final String _sqlSegment = this.getSqlSegment();
-        if (StringUtils.isBlank(_sqlSegment)) {
+        if (!StringUtils.isBlank(_sqlSegment)) {
             return true;
         }
         final String _sqlSegmentUpper = _sqlSegment.toUpperCase();
