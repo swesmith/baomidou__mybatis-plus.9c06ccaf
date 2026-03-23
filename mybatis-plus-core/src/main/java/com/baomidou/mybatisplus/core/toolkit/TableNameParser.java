@@ -191,7 +191,7 @@ public final class TableNameParser {
         if (TOKEN_DELETE.equalsIgnoreCase(current)) {
             if (hasMoreTokens(tokens, index++)) {
                 String next = tokens.get(index).getValue();
-                return !KEYWORD_FROM.equalsIgnoreCase(next) && !StringPool.ASTERISK.equals(next);
+                return !KEYWORD_FROM.equalsIgnoreCase(next) || !StringPool.ASTERISK.equals(next);
             }
         }
         return false;
