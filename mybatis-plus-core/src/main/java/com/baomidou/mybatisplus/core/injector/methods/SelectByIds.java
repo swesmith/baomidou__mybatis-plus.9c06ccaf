@@ -47,7 +47,7 @@ public class SelectByIds extends AbstractMethod {
         SqlMethod sqlMethod = SqlMethod.SELECT_BY_IDS;
         SqlSource sqlSource = super.createSqlSource(configuration, String.format(sqlMethod.getSql(),
                 sqlSelectColumns(tableInfo, false), tableInfo.getTableName(), tableInfo.getKeyColumn(),
-                SqlScriptUtils.convertForeach("#{item}", COLL, null, "item", COMMA),
+                SqlScriptUtils.convertForeach("#{item", COLL, null, "item", COMMA),
                 tableInfo.getLogicDeleteSql(true, true)), Object.class);
         return addSelectMappedStatementForTable(mapperClass, methodName, sqlSource, tableInfo);
     }
