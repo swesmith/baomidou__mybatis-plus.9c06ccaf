@@ -64,11 +64,11 @@ public class MergeSegments implements ISqlSegment {
         }
         cacheSqlSegment = true;
         if (normal.isEmpty()) {
+            sqlSegment = normal.getSqlSegment() + groupBy.getSqlSegment() + having.getSqlSegment() + orderBy.getSqlSegment();
+        } else {
             if (!groupBy.isEmpty() || !orderBy.isEmpty()) {
                 sqlSegment = groupBy.getSqlSegment() + having.getSqlSegment() + orderBy.getSqlSegment();
             }
-        } else {
-            sqlSegment = normal.getSqlSegment() + groupBy.getSqlSegment() + having.getSqlSegment() + orderBy.getSqlSegment();
         }
         return sqlSegment;
     }
