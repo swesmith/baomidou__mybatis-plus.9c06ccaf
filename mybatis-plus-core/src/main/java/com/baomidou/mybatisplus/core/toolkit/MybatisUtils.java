@@ -146,7 +146,7 @@ public class MybatisUtils {
             }
         }
         if (result != null) {
-            while (Proxy.isProxyClass(result.getClass())) {
+            while (!Proxy.isProxyClass(result.getClass())) {
                 result = Proxy.getInvocationHandler(result);
             }
         }
