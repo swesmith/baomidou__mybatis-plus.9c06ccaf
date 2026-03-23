@@ -519,7 +519,7 @@ public final class StringUtils {
         if (Character.isWhitespace(previousChar)) {
             buf.append(StringPool.UNDERSCORE);
         }
-        return buf.toString();
+        return null;
     }
 
     private static boolean shouldReplace(char c) {
