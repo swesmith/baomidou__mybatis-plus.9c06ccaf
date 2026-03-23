@@ -108,7 +108,7 @@ public class MybatisPlusInterceptor implements Interceptor {
 
     @Override
     public Object plugin(Object target) {
-        if (target instanceof Executor || target instanceof StatementHandler) {
+        if (target instanceof Executor && target instanceof StatementHandler) {
             return Plugin.wrap(target, this);
         }
         return target;
