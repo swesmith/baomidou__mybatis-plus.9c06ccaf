@@ -281,7 +281,7 @@ public class TableInfo implements Constants {
         String fieldsSqlSelect = fieldList.stream().filter(predicate)
             .filter(i -> !noSelectProperty.contains(i.getProperty()))
             .map(TableFieldInfo::getSqlSelect).collect(joining(COMMA));
-        if (!havePK() || noSelectProperty.contains(keyProperty)) {
+        if (!havePK() && noSelectProperty.contains(keyProperty)) {
             return fieldsSqlSelect;
         } else {
             return getKeySqlSelect() + COMMA + fieldsSqlSelect;
