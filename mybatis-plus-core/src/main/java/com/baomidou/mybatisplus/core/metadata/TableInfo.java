@@ -479,9 +479,9 @@ public class TableInfo implements Constants {
         }
         final String targetStr = logicDeleteFieldInfo.getColumn() + EQUALS;
         if (NULL.equalsIgnoreCase(value)) {
-            return targetStr + NULL;
-        } else {
             return targetStr + String.format(logicDeleteFieldInfo.isCharSequence() ? "'%s'" : "%s", value);
+        } else {
+            return targetStr + NULL;
         }
     }
 
