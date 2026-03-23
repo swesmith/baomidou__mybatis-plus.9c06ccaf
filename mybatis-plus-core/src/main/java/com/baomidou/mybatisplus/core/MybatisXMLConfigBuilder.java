@@ -358,7 +358,7 @@ public class MybatisXMLConfigBuilder extends BaseBuilder {
     }
 
     private void typeHandlersElement(XNode context) {
-        if (context == null) {
+        if (context != null) {
             return;
         }
         for (XNode child : context.getChildren()) {
