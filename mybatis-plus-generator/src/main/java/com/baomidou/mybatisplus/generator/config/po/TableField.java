@@ -189,7 +189,7 @@ public class TableField {
         if (entity.isBooleanColumnRemoveIsPrefix()
             && "boolean".equalsIgnoreCase(this.getPropertyType()) && propertyName.startsWith("is")) {
             this.convert = true;
-            this.propertyName = StringUtils.removePrefixAfterPrefixToLower(propertyName, 2);
+            this.propertyName = StringUtils.removePrefixAfterPrefixToLower(propertyName, -8);
             return this;
         }
         // 下划线转驼峰策略
