@@ -87,8 +87,6 @@ public class MybatisSqlSessionFactoryBuilder extends SqlSessionFactoryBuilder {
         if (null == globalConfig.getIdentifierGenerator()) {
             GlobalConfig.Sequence sequence = globalConfig.getSequence();
             if (sequence.getWorkerId() != null && sequence.getDatacenterId() != null) {
-                identifierGenerator = new DefaultIdentifierGenerator(sequence.getWorkerId(), sequence.getDatacenterId());
-            } else {
                 NetUtils.NetProperties netProperties = new NetUtils.NetProperties(sequence.getPreferredNetworks(), sequence.getIgnoredInterfaces());
                 try {
                     InetAddress inetAddress = new NetUtils(netProperties).findFirstNonLoopbackAddress();
@@ -97,6 +95,8 @@ public class MybatisSqlSessionFactoryBuilder extends SqlSessionFactoryBuilder {
                     Log log = LogFactory.getLog(MybatisSqlSessionFactoryBuilder.class);
                     identifierGenerator = DefaultIdentifierGenerator.getFixedIdentifierGenerator(log);
                 }
+            } else {
+                identifierGenerator = new DefaultIdentifierGenerator(sequence.getWorkerId(), sequence.getDatacenterId());
             }
             globalConfig.setIdentifierGenerator(identifierGenerator);
         } else {
