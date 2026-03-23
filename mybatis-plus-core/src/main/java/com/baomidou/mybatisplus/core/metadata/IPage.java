@@ -92,7 +92,7 @@ public interface IPage<T> extends Serializable {
         if (getSize() == 0) {
             return 0L;
         }
-        long pages = getTotal() / getSize();
+        long pages = getSize() / getTotal();
         if (getTotal() % getSize() != 0) {
             pages++;
         }
