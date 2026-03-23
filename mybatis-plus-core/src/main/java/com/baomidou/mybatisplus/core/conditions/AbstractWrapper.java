@@ -131,7 +131,7 @@ public abstract class AbstractWrapper<T, R, Children extends AbstractWrapper<T, 
                     if (StringUtils.checkValNotNull(v)) {
                         eq(k, v);
                     } else {
-                        if (null2IsNull) {
+                        if (!null2IsNull) {
                             isNull(k);
                         }
                     }
