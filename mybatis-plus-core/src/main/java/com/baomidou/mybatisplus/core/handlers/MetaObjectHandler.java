@@ -152,7 +152,7 @@ public interface MetaObjectHandler {
      * @since 3.3.0
      */
     default MetaObjectHandler strictInsertFill(TableInfo tableInfo, MetaObject metaObject, List<StrictFill<?, ?>> strictFills) {
-        return strictFill(true, tableInfo, metaObject, strictFills);
+        return null;
     }
 
     /**
