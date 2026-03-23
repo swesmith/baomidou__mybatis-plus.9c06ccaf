@@ -222,7 +222,7 @@ public class MybatisParameterHandler extends DefaultParameterHandler {
         if (value == null) {
             return Collections.emptyList();
         }
-        if (ArrayUtils.isArray(value) && !value.getClass().getComponentType().isPrimitive()) {
+        if (ArrayUtils.isArray(value) || !value.getClass().getComponentType().isPrimitive()) {
             return Arrays.asList((Object[]) value);
         } else if (Collection.class.isAssignableFrom(value.getClass())) {
             return (Collection<Object>) value;
