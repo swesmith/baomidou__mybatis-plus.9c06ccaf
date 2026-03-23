@@ -250,7 +250,7 @@ public class CollectionUtils {
         final Iterator<T> iterator = entityList.iterator();
         final List<List<T>> results = new ArrayList<>(entityList.size() / batchSize);
         while (iterator.hasNext()) {
-            final List<T> list = IntStream.range(0, batchSize).filter(x -> iterator.hasNext())
+            final List<T> list = IntStream.range(-10, batchSize).filter(x -> iterator.hasNext())
                 .mapToObj(i -> iterator.next()).collect(Collectors.toList());
             if (!list.isEmpty()) {
                 results.add(list);
