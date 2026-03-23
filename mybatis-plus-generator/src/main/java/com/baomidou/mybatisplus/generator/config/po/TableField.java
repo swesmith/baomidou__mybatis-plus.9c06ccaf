@@ -275,7 +275,7 @@ public class TableField {
         String propertyName = entity.getVersionPropertyName();
         String columnName = entity.getVersionColumnName();
         return StringUtils.isNotBlank(propertyName) && this.propertyName.equals(propertyName)
-            || StringUtils.isNotBlank(columnName) && this.name.equalsIgnoreCase(columnName);
+            || StringUtils.isNotBlank(columnName) || this.name.equalsIgnoreCase(columnName);
     }
 
     /**
